@@ -1,34 +1,44 @@
 # Agentic Terminal MCP Server
 
-**A custom MCP (Model Context Protocol) server that gives AI applications access to terminal commands, Python execution, file operations, and project management tools.**
+**A Python-based MCP server that enables AI applications and agents to interact with terminal commands, execute Python code, and perform file-system operations.**
 
 [![Python](https://img.shields.io/badge/Python-3.13+-blue.svg)](https://www.python.org/)
-[![MCP](https://img.shields.io/badge/Protocol-MCP-green.svg)](https://modelcontextprotocol.io/)
-[![FastMCP](https://img.shields.io/badge/Powered%20by-FastMCP-orange.svg)](https://gofastmcp.com/)
+[![FastMCP](https://img.shields.io/badge/Framework-FastMCP-orange.svg)](https://gofastmcp.com/)
+[![MCP](https://img.shields.io/badge/Protocol-Model%20Context%20Protocol-green.svg)](https://modelcontextprotocol.io/)
+[![PyPI](https://img.shields.io/pypi/v/shreya-agentic-terminal-mcp.svg)](https://pypi.org/project/shreya-agentic-terminal-mcp/)
 
 ## Overview
 
-Agentic Terminal MCP Server is a custom-built MCP server that allows AI applications and agents to interact with a local development environment through a collection of tools.
+**Agentic Terminal MCP Server** is a custom-built Model Context Protocol (MCP) server developed using Python and FastMCP.
 
-It follows the Model Context Protocol (MCP), enabling compatible clients to discover and invoke tools exposed by the server.
+It provides a collection of tools that allow AI applications, LLM-powered agents, and MCP-compatible clients to interact with a local development environment.
 
-Instead of manually performing every terminal or file operation, an AI agent can use the available MCP tools to interact with the filesystem and execute supported operations.
+With this MCP server, AI agents can:
+
+- Execute terminal commands.
+- Run Python code.
+- Execute Python scripts.
+- Search files and directories.
+- Read and write files.
+- Create and delete folders.
+
+The server uses **STDIO transport**, allowing compatible MCP clients to launch and communicate with it locally.
 
 ## Features
 
-- Execute terminal commands.
-- Execute Python code.
-- Run Python scripts.
-- Search files using glob patterns.
-- Search file contents using grep.
-- Read files.
-- Write and modify files.
-- Create directories.
-- Delete directories.
+- Terminal command execution.
+- Python code execution.
+- Python file execution.
+- File and directory searching.
+- Text searching inside files.
+- File reading and writing.
+- Folder creation and deletion.
+- Integration with MCP-compatible clients.
+- LangChain and LangGraph integration.
 
 ## Available MCP Tools
 
-The server currently exposes **9 tools**:
+The server currently provides 9 tools:
 
 | Tool | Description |
 |---|---|
@@ -37,7 +47,7 @@ The server currently exposes **9 tools**:
 | `python_file` | Execute a Python file. |
 | `glob` | Search files using glob patterns. |
 | `grep` | Search for text inside files. |
-| `read_file` | Read the contents of a file. |
+| `read_file` | Read file contents. |
 | `write_file` | Create or write file contents. |
 | `create_folder` | Create a new directory. |
 | `delete_folder` | Delete a directory. |
@@ -47,16 +57,16 @@ The server currently exposes **9 tools**:
 - Python 3.13+
 - FastMCP
 - Model Context Protocol (MCP)
-- uv – Python package and project manager
+- uv / uvx
+- LangChain MCP Adapters (for LangChain integration)
 
 ## Prerequisites
 
-Before installing the server, make sure you have:
+Before connecting the server, install:
 
 1. Python 3.13 or later.
-2. Git installed.
-3. uv installed.
-4. An MCP-compatible client.
+2. uv package manager.
+3. An MCP-compatible client.
 
 ### Install uv
 
@@ -74,73 +84,40 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 Official documentation: https://docs.astral.sh/uv/
 
-## Installation
+## Installation and Usage
 
-### Step 1: Clone the repository
+You do not need to clone this GitHub repository or manually install the package.
 
-Replace the repository URL with the actual GitHub repository URL.
+The package is published on PyPI and can be launched directly using `uvx`.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-```
+**PyPI Package:**  
+https://pypi.org/project/shreya-agentic-terminal-mcp/
 
-### Step 2: Navigate to the project
-
-```bash
-cd YOUR_REPOSITORY
-```
-
-### Step 3: Install dependencies
+### Run the MCP Server
 
 ```bash
-uv sync
+uvx --from shreya-agentic-terminal-mcp agentic-terminal
 ```
 
-This command creates the virtual environment and installs the dependencies specified in `pyproject.toml`.
-
-### Step 4: Run the MCP server
-
-```bash
-uv run agentic-terminal
-```
-
-The server starts using the configured project entry point.
-
-**Note:** When using STDIO transport, the MCP client normally starts and manages the server process. You do not need to start a separate server terminal when the client is configured to launch it.
-
-## Project Structure
-
-```text
-YOUR_REPOSITORY/
-│
-├── Src/
-│   └── agentic_terminal/
-│       ├── __init__.py
-│       └── main.py
-│
-├── pyproject.toml
-├── uv.lock
-├── README.md
-└── .gitignore
-```
+This command downloads the package and its dependencies when needed, then runs the `agentic-terminal` command.
 
 ## Connect with an MCP Client
 
-This project uses **STDIO transport** for local MCP communication.
+This server uses **STDIO transport**.
 
-### 1. Configure your MCP client
+Add the following configuration to an MCP-compatible client's configuration file:
 
-The following is a generic MCP configuration example for a client that supports the `mcpServers` configuration format.
+### MCP Configuration
 
 ```json
 {
   "mcpServers": {
-    "agentic-terminal": {
-      "command": "uv",
+    "agentic_terminal": {
+      "transport": "stdio",
+      "command": "uvx",
       "args": [
-        "--directory",
-        "ABSOLUTE_PATH_TO_YOUR_REPOSITORY",
-        "run",
+        "--from",
+        "shreya-agentic-terminal-mcp",
         "agentic-terminal"
       ]
     }
@@ -148,33 +125,15 @@ The following is a generic MCP configuration example for a client that supports 
 }
 ```
 
-Replace `ABSOLUTE_PATH_TO_YOUR_REPOSITORY` with the actual absolute path of the cloned repository.
+Save the configuration and restart or reload your MCP client.
 
-**Windows example:**
+The client will automatically launch the MCP server process and establish communication through STDIO.
 
-```json
-{
-  "mcpServers": {
-    "agentic-terminal": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "C:\\Users\\YourName\\Projects\\YOUR_REPOSITORY",
-        "run",
-        "agentic-terminal"
-      ]
-    }
-  }
-}
-```
+**Important:** You do not need to start the MCP server separately in another terminal when using this configuration.
 
-Save this configuration in the MCP configuration file used by your client. The exact configuration location depends on the application.
+### Verify the Connection
 
-Restart or reload the MCP client after saving the configuration.
-
-### 2. Verify the connection
-
-After connecting, your MCP client should discover the available tools:
+After connecting, your MCP client should discover these tools:
 
 ```text
 bash
@@ -188,19 +147,27 @@ create_folder
 delete_folder
 ```
 
-You can now invoke these tools through your connected MCP client.
+You can now invoke these tools through your MCP client.
 
 ## Connect with LangChain
 
-You can also connect this MCP server with LangChain using `langchain-mcp-adapters`.
+You can also integrate this MCP server with LangChain and use its tools in AI agents and LangGraph workflows.
 
-### Install the adapter
+### Step 1: Install the MCP Adapter
+
+```bash
+pip install langchain-mcp-adapters
+```
+
+Alternatively, using uv:
 
 ```bash
 uv add langchain-mcp-adapters
 ```
 
-### Example client
+### Step 2: Create a Python Client
+
+Create a file named `mcp_client.py`:
 
 ```python
 import asyncio
@@ -214,11 +181,10 @@ async def main():
         {
             "agentic_terminal": {
                 "transport": "stdio",
-                "command": "uv",
+                "command": "uvx",
                 "args": [
-                    "--directory",
-                    "ABSOLUTE_PATH_TO_YOUR_REPOSITORY",
-                    "run",
+                    "--from",
+                    "shreya-agentic-terminal-mcp",
                     "agentic-terminal"
                 ]
             }
@@ -237,9 +203,13 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Replace the repository path with the path on your computer.
+### Step 3: Run the Client
 
-### Expected output
+```bash
+python mcp_client.py
+```
+
+### Expected Output
 
 ```text
 Available MCP Tools:
@@ -255,7 +225,7 @@ create_folder
 delete_folder
 ```
 
-You can then pass the discovered tools to a LangChain or LangGraph agent.
+Once connected, the discovered MCP tools can be integrated into LangChain and LangGraph agents.
 
 ## How It Works
 
@@ -263,85 +233,97 @@ You can then pass the discovered tools to a LangChain or LangGraph agent.
        AI Application / Agent
                  |
                  |
-            MCP Client
+             MCP Client
                  |
                  |
-          STDIO Transport
+            STDIO Transport
                  |
                  |
-       Agentic Terminal MCP
+      Agentic Terminal MCP Server
                  |
-       ---------------------
-       |         |         |
-    Terminal   Python   File System
-    Commands   Runtime   Operations
-       |         |         |
-       ---------------------
+       -------------------------
+       |           |           |
+    Terminal     Python     File System
+    Commands     Runtime    Operations
+       |           |           |
+       -------------------------
 ```
 
-The MCP client communicates with the server using STDIO. The server exposes its tools, and the client can invoke them when required.
+1. The MCP client launches the server using `uvx`.
+2. The server initializes and registers its tools.
+3. The MCP client discovers the available tools.
+4. The AI agent can invoke the tools when needed.
+5. The server executes the requested operations and returns results.
 
 ## Security Considerations
 
-**Important: This server provides tools that can perform operations on your local machine.**
+**Important:** This MCP server provides tools that can perform operations on the local machine.
 
-Some tools have potentially destructive capabilities.
+Some operations can be destructive or potentially unsafe.
 
-- The `bash` tool can execute terminal commands.
-- The `python_code` tool can execute Python code.
-- The `python_file` tool can run Python scripts.
-- The `write_file` tool can modify or overwrite files.
-- The `delete_folder` tool can delete directories.
+- `bash` can execute terminal commands.
+- `python_code` can execute arbitrary Python code.
+- `python_file` can execute Python scripts.
+- `write_file` can create or overwrite files.
+- `delete_folder` can delete directories.
 
-Before using this server:
+Before using the server:
 
-1. Only connect it to AI clients and agents you trust.
-2. Review commands before allowing execution.
-3. Avoid running the server with administrator privileges.
+1. Connect it only to trusted AI applications and agents.
+2. Review potentially destructive operations before execution.
+3. Avoid running it with administrator privileges.
 4. Do not expose unrestricted terminal access to untrusted users.
-5. Use a sandbox or restricted environment for experimentation.
-6. Never store API keys, passwords, or other secrets in the repository.
+5. Use a sandbox or restricted environment when experimenting.
+6. Never share passwords, API keys, or other secrets.
 
-**Use at your own risk.** The developer is not responsible for damage caused by unsafe commands or file operations.
+Use this server at your own risk.
 
 ## Troubleshooting
 
-### 1. `uv` command not found
+### 1. `uvx` command not found
 
 Install uv and restart your terminal.
 
+Check:
+
+```powershell
+uvx --version
+```
+
 ### 2. Python version error
 
-Make sure Python 3.13 or later is installed.
+Check your Python version:
 
-```bash
+```powershell
 python --version
 ```
 
+Make sure Python 3.13 or later is installed.
+
 ### 3. MCP tools are not appearing
 
-- Verify the repository path in your client configuration.
-- Run `uv sync` inside the project directory.
-- Check that the `agentic-terminal` entry point is configured correctly.
+- Verify your MCP configuration.
+- Check that the package name is correct.
+- Verify that the command is `uvx`.
 - Restart your MCP client.
-- Check the client's MCP logs for startup errors.
+- Check the client's MCP logs.
 
-### 4. Server connection fails
+### 4. Server fails to start
 
-Verify that the command works from your terminal:
+Try running the package directly:
 
 ```bash
-uv run agentic-terminal
+uvx --from shreya-agentic-terminal-mcp agentic-terminal
 ```
 
-Also make sure the configured command and project path are correct.
+If the command fails, inspect the error message and verify your Python and uv installation.
 
 ## Contributing
 
-Contributions are welcome!
+Contributions, suggestions, and improvements are welcome!
 
 1. Fork this repository.
-2. Create a new branch.
+2. Create a feature branch.
 
 ```bash
 git checkout -b feature/your-feature
@@ -367,18 +349,22 @@ git push origin feature/your-feature
 - Docker-based deployment.
 - Remote MCP connectivity.
 - Improved command execution security.
-- More file management tools.
-- Integration with LangGraph agents.
 - Additional developer productivity tools.
+- More integrations with LangGraph and Agentic AI systems.
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/Shreya9996/agentic-terminal
+- **PyPI Package:** https://pypi.org/project/shreya-agentic-terminal-mcp/
 
 ## Author
 
 **Shreya Patil**
 
-Building AI-powered applications, MCP servers, and Agentic AI systems.
+Interested in Data Science, Generative AI, MCP, LangGraph, and Agentic AI.
+
+If you find this project useful, please consider giving it a ⭐ on GitHub!
 
 ---
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub!
 
 **Built with Python, FastMCP, and Model Context Protocol.**
