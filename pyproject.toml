@@ -1,0 +1,22 @@
+
+[project]
+name = "shreya-agentic-terminal-mcp"
+version = "0.1.0"
+description = "My own Agentic Terminal MCP Server"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "agentic-terminal>=0.1.0",
+    "fastmcp>=4.2.7",
+    "langchain-mcp-adapters>=0.3.1",
+]
+
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["Src"]
+
+[project.scripts]
+agentic-terminal = "agentic_terminal.main:main"

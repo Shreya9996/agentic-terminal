@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: shreya-agentic-terminal-mcp
+Version: 0.1.0
+Summary: My own Agentic Terminal MCP Server
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+Requires-Dist: agentic-terminal>=0.1.0
+Requires-Dist: fastmcp>=4.2.7
+Requires-Dist: langchain-mcp-adapters>=0.3.1

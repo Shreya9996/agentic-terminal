@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+Src/agentic_terminal/__init__.py
+Src/agentic_terminal/main.py
+Src/agentic_terminal/tools.py
+Src/shreya_agentic_terminal_mcp.egg-info/PKG-INFO
+Src/shreya_agentic_terminal_mcp.egg-info/SOURCES.txt
+Src/shreya_agentic_terminal_mcp.egg-info/dependency_links.txt
+Src/shreya_agentic_terminal_mcp.egg-info/entry_points.txt
+Src/shreya_agentic_terminal_mcp.egg-info/requires.txt
+Src/shreya_agentic_terminal_mcp.egg-info/top_level.txt
